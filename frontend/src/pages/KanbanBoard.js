@@ -189,7 +189,7 @@ const KanbanBoard = () => {
   } = useOpportunities();
   
   const [search, setSearch] = useState("");
-  const [agentFilter, setAgentFilter] = useState("");
+  const [agentFilter, setAgentFilter] = useState("all");
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingOpportunity, setEditingOpportunity] = useState(null);
 
@@ -199,7 +199,7 @@ const KanbanBoard = () => {
       const matchesSearch = !search || 
         opp.nombre_oportunidad.toLowerCase().includes(search.toLowerCase()) ||
         opp.agente_ventas.toLowerCase().includes(search.toLowerCase());
-      const matchesAgent = !agentFilter || opp.agente_ventas === agentFilter;
+      const matchesAgent = agentFilter === "all" || opp.agente_ventas === agentFilter;
       return matchesSearch && matchesAgent;
     });
   }, [opportunities, search, agentFilter]);
@@ -274,7 +274,7 @@ const KanbanBoard = () => {
                 <SelectValue placeholder="Todos los agentes" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Todos los agentes</SelectItem>
+                <SelectItem value="all">Todos los agentes</SelectItem>
                 {agents.map(agent => (
                   <SelectItem key={agent} value={agent}>{agent}</SelectItem>
                 ))}
