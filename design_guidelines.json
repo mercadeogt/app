@@ -1,0 +1,168 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "IBM Plex Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "h4": "text-xl font-medium",
+        "body": "text-sm leading-relaxed",
+        "small": "text-xs font-medium text-muted-foreground"
+      }
+    },
+    "colors": {
+      "theme": "light",
+      "palette": {
+        "background": "#ffffff",
+        "foreground": "#0f172a",
+        "primary": "#0f172a",
+        "primary_foreground": "#f8fafc",
+        "secondary": "#f1f5f9",
+        "secondary_foreground": "#0f172a",
+        "muted": "#f8fafc",
+        "muted_foreground": "#64748b",
+        "accent": "#f1f5f9",
+        "accent_foreground": "#0f172a",
+        "border": "#e2e8f0",
+        "input": "#e2e8f0",
+        "ring": "#0f172a",
+        "success": "#10b981",
+        "warning": "#f59e0b",
+        "danger": "#e11d48",
+        "info": "#0ea5e9"
+      },
+      "chart_colors": [
+        "#0f172a",
+        "#3b82f6",
+        "#10b981",
+        "#f59e0b",
+        "#e11d48"
+      ]
+    },
+    "layout": {
+      "spacing": "generous",
+      "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "radius": "0.5rem",
+      "grid_dashboard": "grid grid-cols-1 md:grid-cols-4 gap-6",
+      "grid_kanban": "flex h-full overflow-x-auto gap-6 p-6"
+    },
+    "components": {
+      "card": {
+        "style": "bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-200",
+        "radius": "rounded-lg"
+      },
+      "button": {
+        "primary": "bg-slate-900 text-white hover:bg-slate-800 shadow-sm",
+        "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50",
+        "ghost": "hover:bg-slate-100 text-slate-700"
+      },
+      "input": {
+        "style": "bg-white border-slate-200 focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+      }
+    },
+    "motion": {
+      "default_transition": "transition-all duration-200 ease-in-out",
+      "hover_lift": "hover:-translate-y-1",
+      "page_transition": {
+        "initial": { "opacity": 0, "y": 10 },
+        "animate": { "opacity": 1, "y": 0 },
+        "exit": { "opacity": 0, "y": -10 }
+      }
+    }
+  },
+  "assets": {
+    "images": {
+      "avatars": [
+        {
+          "url": "https://images.unsplash.com/photo-1581065178047-8ee15951ede6?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Agent Sarah",
+          "category": "user_avatar"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1629507208649-70919ca33793?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Agent Michael",
+          "category": "user_avatar"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1655249481446-25d575f1c054?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Agent Elena",
+          "category": "user_avatar"
+        }
+      ],
+      "backgrounds": [
+        {
+          "url": "https://images.unsplash.com/photo-1568930769647-eab653418a61?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Subtle Texture",
+          "category": "background_texture"
+        }
+      ]
+    },
+    "icons": {
+      "library": "lucide-react",
+      "preferred_icons": [
+        "LayoutDashboard",
+        "Kanban",
+        "Table",
+        "Users",
+        "Settings",
+        "TrendingUp",
+        "DollarSign",
+        "AlertCircle",
+        "CheckCircle2"
+      ]
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": [
+      "Use 'Manrope' for headings and 'IBM Plex Sans' for body text. Import them via Google Fonts in index.css.",
+      "Implement a Sidebar Layout for the main navigation.",
+      "Ensure all text is in SPANISH as per requirements.",
+      "Use 'recharts' for all data visualization.",
+      "Use '@hello-pangea/dnd' for the Kanban board drag-and-drop functionality.",
+      "Mock data should be realistic and cover all 13 phases of the sales funnel.",
+      "Ensure the 'Control Room' grid density for the dashboard - high information density but clear hierarchy."
+    ],
+    "pages": {
+      "dashboard": {
+        "structure": "Top row: 4 Key Metric Cards (Total Opportunities, Forecast, Conversion Rate, Active Agents). Middle row: Sales Funnel Chart (Bar/Area) + Recent Activity Feed. Bottom row: Top Agents Table.",
+        "charts": "Use AreaChart for trends and BarChart for the funnel visualization."
+      },
+      "kanban": {
+        "structure": "Horizontal scrollable container. Each column represents a phase (1-13). Cards show: Opportunity Name, Value, Agent Avatar, Probability tag.",
+        "interaction": "Drag and drop to move between phases. Clicking a card opens a detailed modal."
+      },
+      "opportunities_table": {
+        "structure": "Shadcn DataTable with filtering, sorting, and pagination. Columns: ID, Name, Agent, Phase, Value, Probability, Date.",
+        "features": "Global search bar, filter by Agent and Phase."
+      }
+    },
+    "mock_data_guidelines": {
+      "phases": [
+        "1-Prospección", "2-Visita/Reunión", "3-Propuesta", "4-Demostración", 
+        "5-Negociación", "6-Evaluación Cliente", "7-Seguimiento Cierre", 
+        "8-Aprobación Verbal", "9-Documentación", "10-Contrato Firma", 
+        "11-Radicada", "12-Aplazada", "13-Cancelada"
+      ],
+      "agents": ["Ana García", "Carlos Rodríguez", "Elena Martínez", "Miguel López"]
+    }
+  },
+  "universal_guidelines": {
+    "do_not": [
+      "Do not use gradients for text.",
+      "Do not use 'Inter' for headings.",
+      "Do not center-align dashboard widgets.",
+      "Do not use generic 'Lorem Ipsum' - use realistic Spanish sales data."
+    ],
+    "must_do": [
+      "Add 'data-testid' to all interactive elements.",
+      "Use 'sonner' for toast notifications.",
+      "Ensure high contrast for text (WCAG AA).",
+      "Add subtle hover effects to all cards and buttons."
+    ]
+  }
+}
