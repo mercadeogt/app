@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useOpportunities } from "@/context/OpportunityContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,6 +44,13 @@ const OpportunityForm = ({ opportunity, onClose }) => {
     fecha_seguimiento: opportunity?.fecha_seguimiento || "",
     notas: opportunity?.notas || ""
   });
+
+  // Update agent when agents list loads
+  useEffect(() => {
+    if (!formData.agente_ventas && agents.length > 0) {
+      setFormData(prev => ({ ...prev, agente_ventas: agents[0] }));
+    }
+  }, [agents, formData.agente_ventas]);
 
   const handleChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
