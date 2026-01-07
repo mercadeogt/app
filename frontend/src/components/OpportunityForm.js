@@ -18,12 +18,15 @@ const OpportunityForm = ({ opportunity, onClose }) => {
   const { phases, agents, origins, categories, createOpportunity, updateOpportunity } = useOpportunities();
   const [loading, setLoading] = useState(false);
   
+  // Get default agent - first available or empty for placeholder
+  const defaultAgent = opportunity?.agente_ventas || (agents.length > 0 ? agents[0] : "");
+  
   const [formData, setFormData] = useState({
     cod_pi: opportunity?.cod_pi || "",
     no_formulario: opportunity?.no_formulario || "",
     cl_rp: opportunity?.cl_rp || "",
     nombre_oportunidad: opportunity?.nombre_oportunidad || "",
-    agente_ventas: opportunity?.agente_ventas || "",
+    agente_ventas: defaultAgent,
     fase_venta: opportunity?.fase_venta || 1,
     probabilidad: opportunity?.probabilidad || 10,
     origen: opportunity?.origen || "OTRO",
