@@ -393,7 +393,10 @@ async def seed_data():
     sample_data = []
     for i in range(50):
         fase = random.randint(1, 13)
-        prob_by_phase = {1: 10, 2: 20, 3: 30, 4: 40, 5: 50, 6: 60, 7: 70, 8: 80, 9: 85, 10: 95, 11: 100, 12: 0, 13: 0}
+        prob_by_phase = {1: 10, 2: 20, 3: 30, 4: 40, 5: 50, 6: 60, 7: 70, 8: 80, 9: 85, 10: 90, 11: 100, 12: 0, 13: 0}
+        base_prob = prob_by_phase.get(fase, 50)
+        prob_variation = random.randint(-5, 5)
+        final_prob = max(0, min(100, base_prob + prob_variation))
         
         sample_data.append({
             "cod_pi": f"CL{str(i+1).zfill(6)}",
@@ -402,7 +405,7 @@ async def seed_data():
             "nombre_oportunidad": random.choice(companies),
             "agente_ventas": random.choice(agents),
             "fase_venta": fase,
-            "probabilidad": prob_by_phase.get(fase, 50) + random.randint(-10, 10),
+            "probabilidad": final_prob,
             "origen": random.choice(ORIGINS),
             "categoria": random.choice(CATEGORIES),
             "ano": random.choice([2024, 2025]),
