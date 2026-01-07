@@ -84,9 +84,9 @@ const OpportunitiesTable = () => {
   } = useOpportunities();
 
   const [search, setSearch] = useState("");
-  const [agentFilter, setAgentFilter] = useState("");
-  const [phaseFilter, setPhaseFilter] = useState("");
-  const [originFilter, setOriginFilter] = useState("");
+  const [agentFilter, setAgentFilter] = useState("all");
+  const [phaseFilter, setPhaseFilter] = useState("all");
+  const [originFilter, setOriginFilter] = useState("all");
   const [sortConfig, setSortConfig] = useState({ key: "created_at", direction: "desc" });
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingOpportunity, setEditingOpportunity] = useState(null);
@@ -99,9 +99,9 @@ const OpportunitiesTable = () => {
         opp.nombre_oportunidad.toLowerCase().includes(search.toLowerCase()) ||
         opp.agente_ventas.toLowerCase().includes(search.toLowerCase()) ||
         opp.cod_pi?.toLowerCase().includes(search.toLowerCase());
-      const matchesAgent = !agentFilter || opp.agente_ventas === agentFilter;
-      const matchesPhase = !phaseFilter || opp.fase_venta === parseInt(phaseFilter);
-      const matchesOrigin = !originFilter || opp.origen === originFilter;
+      const matchesAgent = agentFilter === "all" || opp.agente_ventas === agentFilter;
+      const matchesPhase = phaseFilter === "all" || opp.fase_venta === parseInt(phaseFilter);
+      const matchesOrigin = originFilter === "all" || opp.origen === originFilter;
       return matchesSearch && matchesAgent && matchesPhase && matchesOrigin;
     });
 
@@ -165,12 +165,12 @@ const OpportunitiesTable = () => {
   // Clear filters
   const clearFilters = () => {
     setSearch("");
-    setAgentFilter("");
-    setPhaseFilter("");
-    setOriginFilter("");
+    setAgentFilter("all");
+    setPhaseFilter("all");
+    setOriginFilter("all");
   };
 
-  const hasFilters = search || agentFilter || phaseFilter || originFilter;
+  const hasFilters = search || agentFilter !== "all" || phaseFilter !== "all" || originFilter !== "all";
 
   return (
     <div className="space-y-6 animate-fade-in" data-testid="opportunities-table">
@@ -207,7 +207,7 @@ const OpportunitiesTable = () => {
                 <SelectValue placeholder="Agente" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Todos los agentes</SelectItem>
+                <SelectItem value="all">Todos los agentes</SelectItem>
                 {agents.map(agent => (
                   <SelectItem key={agent} value={agent}>{agent}</SelectItem>
                 ))}
@@ -218,7 +218,7 @@ const OpportunitiesTable = () => {
                 <SelectValue placeholder="Fase" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Todas las fases</SelectItem>
+                <SelectItem value="all">Todas las fases</SelectItem>
                 {phases.map(phase => (
                   <SelectItem key={phase.id} value={String(phase.id)}>
                     {phase.name}
@@ -231,7 +231,7 @@ const OpportunitiesTable = () => {
                 <SelectValue placeholder="Origen" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Todos los orígenes</SelectItem>
+                <SelectItem value="all">Todos los orígenes</SelectItem>
                 {origins.map(origin => (
                   <SelectItem key={origin} value={origin}>{origin}</SelectItem>
                 ))}
